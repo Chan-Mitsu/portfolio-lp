@@ -30,7 +30,7 @@ export const profile: Profile = {
   photoUrl: '/assets/aistudio/profile_c24bd331.jpg',
   photoAlt: '北澤光弘の宣材写真',
   link: '',
-  copyright: '©リアリズムエンタテイメント',
+  copyright: '',
 };
 
 export function resolveProfileLink(

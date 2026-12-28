@@ -23,7 +23,7 @@ export const skillAreas: SkillArea[] = [
     id: 'data',
     title: 'データ活用',
     description:
-      'VOC・FAQ・コールログ等の分析および施策立案、KPI設計・データドリブンな改善サイクル構築',
+      'VOC・FAQ・コールログ等の分析および施策立案、KPI設計・データドリブンな改善サイクルの設計・推進',
   },
   {
     id: 'pm',

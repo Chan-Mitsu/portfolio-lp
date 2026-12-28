@@ -20,7 +20,8 @@ export const chapters: CareerChapter[] = [
   {
     id: 'ch-freelance',
     title: 'フリーランス',
-    summary: 'AIコンサルティング、AI研修、AIエージェントの企画・導入推進',
+    summary:
+      'AIコンサルティング、研修セミナー・定着支援、AIエージェントの企画・導入推進',
   },
   {
     id: 'ch-hakuhodo',
@@ -59,7 +60,7 @@ export const entries: CareerEntry[] = [
     id: 'e-fl-2',
     chapterId: 'ch-freelance',
     period: '2026.06-09',
-    role: 'AI講師／1名',
+    role: 'AIコンサルタント（研修セミナー・定着支援）／1名',
     title: '大手SIer向け生成AI活用・MCP研修セミナー',
     summary: '約170名規模の生成AI活用定着プログラムを設計・実施。',
     detail:
@@ -97,7 +98,7 @@ export const entries: CareerEntry[] = [
     summary:
       'マーケティングDX施策企画、ChatGPT活用・業務支援システム要件整理、LINE公式アカウントを用いたBtoB新規事業PoC推進。',
     detail:
-      '担当業務：マーケティングDX施策企画、ChatGPT活用・業務支援システム要件整理、LINE公式アカウントを用いたBtoB新規事業PoC推進。\n成果実績：データ構造化とKPIに基づく検証サイクルの構築。経営課題から逆算したビジネスモデルの確立。',
+      '担当業務：マーケティングDX施策企画、ChatGPT活用・業務支援システム要件整理、LINE公式アカウントを用いたBtoB新規事業PoC推進。\n成果実績：データ構造化とKPIに基づく検証サイクルの設計・推進。経営課題から逆算したビジネスモデルの確立。',
     learning: '',
   },
   {
