@@ -197,7 +197,7 @@ export default function App() {
 
             <nav
               aria-label="ページ内移動"
-              className="hidden lg:flex items-center gap-5"
+              className="hidden md:flex items-center gap-5 lg:gap-6"
             >
               {hasSummary && (
                 <a
@@ -205,14 +205,6 @@ export default function App() {
                   className="text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-accent whitespace-nowrap shrink-0"
                 >
                   職務要約
-                </a>
-              )}
-              {hasPrototypeApp && (
-                <a
-                  href="#prototype-app"
-                  className="text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-accent whitespace-nowrap shrink-0"
-                >
-                  AI導入チェック ＋ 90日試行プラン
                 </a>
               )}
               {hasRoadmap && (
