@@ -1,5 +1,6 @@
+import { ExternalLink } from 'lucide-react';
 import { useReveal } from '../hooks/useReveal';
-import { getYouTubeEmbedUrl } from '../utils/url';
+import { getYouTubeEmbedUrl, isSafeExternalUrl } from '../utils/url';
 
 type SummarySectionProps = {
   summary: string;
@@ -7,6 +8,9 @@ type SummarySectionProps = {
   workflowNote: string;
   introVideoLabel?: string;
   introVideoUrl?: string;
+  prototypeAppLabel?: string;
+  prototypeAppDescription?: string;
+  prototypeAppUrl?: string;
 };
 
 export function SummarySection({
@@ -15,6 +19,9 @@ export function SummarySection({
   workflowNote,
   introVideoLabel = '',
   introVideoUrl = '',
+  prototypeAppLabel = '',
+  prototypeAppDescription = '',
+  prototypeAppUrl = '',
 }: SummarySectionProps) {
   const { ref, isVisible } = useReveal<HTMLDivElement>();
   const trimmedSummary = summary.trim();
@@ -22,12 +29,17 @@ export function SummarySection({
   const trimmedWorkflowNote = workflowNote.trim();
   const trimmedVideoLabel = introVideoLabel.trim();
   const embedUrl = getYouTubeEmbedUrl(introVideoUrl);
+  const trimmedAppLabel = prototypeAppLabel.trim();
+  const trimmedAppDescription = prototypeAppDescription.trim();
+  const trimmedAppUrl = prototypeAppUrl.trim();
+  const validAppUrl = isSafeExternalUrl(trimmedAppUrl) ? trimmedAppUrl : '';
 
-  if (!trimmedSummary && !trimmedWorkflowNote && !embedUrl) {
+  if (!trimmedSummary && !trimmedWorkflowNote && !embedUrl && !validAppUrl) {
     return null;
   }
 
   const hasContentAboveVideo = Boolean(trimmedSummary || trimmedWorkflowNote);
+  const hasContentAboveApp = Boolean(hasContentAboveVideo || embedUrl);
 
   return (
     <section
@@ -94,6 +106,40 @@ export function SummarySection({
                     referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                   />
+                </div>
+              </div>
+            )}
+
+            {validAppUrl && (
+              <div
+                id="prototype-app"
+                className={`scroll-mt-24 ${
+                  hasContentAboveApp ? 'mt-8 border-t border-line pt-6' : ''
+                }`}
+              >
+                {trimmedAppLabel && (
+                  <p className="text-sm font-bold text-accent">
+                    {trimmedAppLabel}
+                  </p>
+                )}
+                {trimmedAppDescription && (
+                  <p className="mt-1.5 text-base text-ink leading-[1.85]">
+                    {trimmedAppDescription}
+                  </p>
+                )}
+                <div className="mt-5">
+                  <a
+                    href={validAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-accent px-6 py-3 text-base font-medium text-white transition-colors duration-150 hover:bg-accent-hover whitespace-nowrap shrink-0"
+                  >
+                    <span>試作アプリを開く</span>
+                    <ExternalLink
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
                 </div>
               </div>
             )}

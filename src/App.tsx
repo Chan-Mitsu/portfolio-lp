@@ -102,10 +102,12 @@ export default function App() {
     return result;
   }, [visibleEntryMap]);
 
+  const hasPrototypeApp = Boolean(profile.prototypeAppUrl.trim());
   const hasSummary = Boolean(
     profile.summary.trim() ||
       profile.workflowNote.trim() ||
-      profile.introVideoUrl.trim(),
+      profile.introVideoUrl.trim() ||
+      hasPrototypeApp,
   );
   const hasRoadmap = groupedChapters.length > 0;
   const hasStrengths = resolvedStrengths.length > 0;
@@ -195,7 +197,7 @@ export default function App() {
 
             <nav
               aria-label="ページ内移動"
-              className="hidden md:flex items-center gap-5 lg:gap-6"
+              className="hidden lg:flex items-center gap-5"
             >
               {hasSummary && (
                 <a
@@ -203,6 +205,14 @@ export default function App() {
                   className="text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-accent whitespace-nowrap shrink-0"
                 >
                   職務要約
+                </a>
+              )}
+              {hasPrototypeApp && (
+                <a
+                  href="#prototype-app"
+                  className="text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-accent whitespace-nowrap shrink-0"
+                >
+                  AI導入チェック ＋ 90日試行プラン
                 </a>
               )}
               {hasRoadmap && (
@@ -258,6 +268,9 @@ export default function App() {
           workflowNote={profile.workflowNote}
           introVideoLabel={profile.introVideoLabel}
           introVideoUrl={profile.introVideoUrl}
+          prototypeAppLabel={profile.prototypeAppLabel}
+          prototypeAppDescription={profile.prototypeAppDescription}
+          prototypeAppUrl={profile.prototypeAppUrl}
         />
 
         <RoadmapSection

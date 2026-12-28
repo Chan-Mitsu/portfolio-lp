@@ -13,6 +13,9 @@ export type Profile = {
   workflowNote: string;
   introVideoLabel: string;
   introVideoUrl: string;
+  prototypeAppLabel: string;
+  prototypeAppDescription: string;
+  prototypeAppUrl: string;
   photoUrl: string;
   photoAlt: string;
   link: string | ProfileLink;
@@ -31,6 +34,11 @@ export const profile: Profile = {
     'AI駆動開発の実証として、Google AI Studio、Google Antigravity、GitHub、Vercel、Firebaseを使い、企画から公開・自動デプロイまでをAIと組んで回しています。',
   introVideoLabel: 'AIアバター動画で自己紹介',
   introVideoUrl: 'https://youtu.be/kgKMLR8Cnew',
+  prototypeAppLabel: '試作アプリ',
+  prototypeAppDescription:
+    'AI導入チェック ＋ 90日試行プラン。12問で業務・データ・体制・習熟を見て、最初に試す90日の進め方を出す試作アプリです。',
+  prototypeAppUrl:
+    'https://sites.google.com/realrythem.com/portfolio/full-page-embed',
   photoUrl: '/assets/aistudio/profile_c24bd331.jpg',
   photoAlt: '北澤光弘の宣材写真',
   link: '',
