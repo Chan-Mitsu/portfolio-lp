@@ -1,24 +1,33 @@
 import { useReveal } from '../hooks/useReveal';
+import { getYouTubeEmbedUrl } from '../utils/url';
 
 type SummarySectionProps = {
   summary: string;
   workflowLabel: string;
   workflowNote: string;
+  introVideoLabel?: string;
+  introVideoUrl?: string;
 };
 
 export function SummarySection({
   summary,
   workflowLabel,
   workflowNote,
+  introVideoLabel = '',
+  introVideoUrl = '',
 }: SummarySectionProps) {
   const { ref, isVisible } = useReveal<HTMLDivElement>();
   const trimmedSummary = summary.trim();
   const trimmedWorkflowLabel = workflowLabel.trim();
   const trimmedWorkflowNote = workflowNote.trim();
+  const trimmedVideoLabel = introVideoLabel.trim();
+  const embedUrl = getYouTubeEmbedUrl(introVideoUrl);
 
-  if (!trimmedSummary && !trimmedWorkflowNote) {
+  if (!trimmedSummary && !trimmedWorkflowNote && !embedUrl) {
     return null;
   }
+
+  const hasContentAboveVideo = Boolean(trimmedSummary || trimmedWorkflowNote);
 
   return (
     <section
@@ -50,9 +59,7 @@ export function SummarySection({
             {trimmedWorkflowNote && (
               <div
                 className={
-                  trimmedSummary
-                    ? 'mt-8 border-t border-line pt-6'
-                    : ''
+                  trimmedSummary ? 'mt-8 border-t border-line pt-6' : ''
                 }
               >
                 {trimmedWorkflowLabel && (
@@ -63,6 +70,31 @@ export function SummarySection({
                 <p className="mt-1.5 text-base text-ink leading-[1.85]">
                   {trimmedWorkflowNote}
                 </p>
+              </div>
+            )}
+
+            {embedUrl && (
+              <div
+                className={
+                  hasContentAboveVideo ? 'mt-8 border-t border-line pt-6' : ''
+                }
+              >
+                {trimmedVideoLabel && (
+                  <p className="text-sm font-bold text-accent">
+                    {trimmedVideoLabel}
+                  </p>
+                )}
+                <div className="mt-3 aspect-video w-full overflow-hidden rounded-xl border border-line bg-canvas shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                  <iframe
+                    src={embedUrl}
+                    title={trimmedVideoLabel || 'AIアバター動画で自己紹介'}
+                    className="h-full w-full border-0"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
               </div>
             )}
           </div>

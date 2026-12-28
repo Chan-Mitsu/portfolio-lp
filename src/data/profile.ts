@@ -11,6 +11,8 @@ export type Profile = {
   summary: string;
   workflowLabel: string;
   workflowNote: string;
+  introVideoLabel: string;
+  introVideoUrl: string;
   photoUrl: string;
   photoAlt: string;
   link: string | ProfileLink;
@@ -27,6 +29,8 @@ export const profile: Profile = {
   workflowLabel: '試作・公開の実証',
   workflowNote:
     'AI駆動開発の実証として、Google AI Studio、Google Antigravity、GitHub、Vercel、Firebaseを使い、企画から公開・自動デプロイまでをAIと組んで回しています。',
+  introVideoLabel: 'AIアバター動画で自己紹介',
+  introVideoUrl: 'https://youtu.be/kgKMLR8Cnew',
   photoUrl: '/assets/aistudio/profile_c24bd331.jpg',
   photoAlt: '北澤光弘の宣材写真',
   link: '',

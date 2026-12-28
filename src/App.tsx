@@ -103,7 +103,9 @@ export default function App() {
   }, [visibleEntryMap]);
 
   const hasSummary = Boolean(
-    profile.summary.trim() || profile.workflowNote.trim(),
+    profile.summary.trim() ||
+      profile.workflowNote.trim() ||
+      profile.introVideoUrl.trim(),
   );
   const hasRoadmap = groupedChapters.length > 0;
   const hasStrengths = resolvedStrengths.length > 0;
@@ -243,6 +245,8 @@ export default function App() {
           summary={profile.summary}
           workflowLabel={profile.workflowLabel}
           workflowNote={profile.workflowNote}
+          introVideoLabel={profile.introVideoLabel}
+          introVideoUrl={profile.introVideoUrl}
         />
 
         <RoadmapSection
