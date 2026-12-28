@@ -113,7 +113,10 @@ export default function App() {
     skillAreas.length > 0 ||
     technicalSkills.length > 0 ||
     certifications.length > 0;
-  const showHeader = hasSummary || hasRoadmap || hasStrengths || hasSkills;
+  const hasCapabilityScope =
+    canDoItems.length > 0 || cannotDoItems.length > 0;
+  const showHeader =
+    hasSummary || hasRoadmap || hasStrengths || hasSkills || hasCapabilityScope;
 
   const handleToggleEntry = useCallback(
     (id: string) => {
@@ -192,7 +195,7 @@ export default function App() {
 
             <nav
               aria-label="ページ内移動"
-              className="hidden sm:flex items-center gap-6"
+              className="hidden md:flex items-center gap-5 lg:gap-6"
             >
               {hasSummary && (
                 <a
@@ -224,6 +227,14 @@ export default function App() {
                   className="text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-accent whitespace-nowrap shrink-0"
                 >
                   スキル・資格
+                </a>
+              )}
+              {hasCapabilityScope && (
+                <a
+                  href="#capability-scope"
+                  className="text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-accent whitespace-nowrap shrink-0"
+                >
+                  できること・できないこと
                 </a>
               )}
             </nav>
